@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+persona.txt
+auth_info*/
+session*/
+baileys_auth*/
+*.log
+*.bak*
+.DS_Store
