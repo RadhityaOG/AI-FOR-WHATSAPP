@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="[assets/IMG_7495.jpeg](https://github.com/RadhityaOG/IPA-Libary/blob/main/IMG_6762.jpeg)" alt="RadhityaOG" width="120" />
+  <img src=“assets/IMG_7495.jpeg" alt="RadhityaOG" width="120" />
 </p>
 
 <h1 align="center">AI-FOR-WHATSAPP</h1>
