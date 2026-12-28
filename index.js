@@ -1,3 +1,4 @@
+// AI-FOR-WHATSAPP — Universal WhatsApp AI Bot Starter Kit
 import 'dotenv/config';
 import fs from 'node:fs';
 import makeWASocket, {
