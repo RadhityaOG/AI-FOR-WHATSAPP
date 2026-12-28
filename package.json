@@ -1,10 +1,14 @@
 {
-  "name": "wa-ai-bot-kit",
+  "name": "ai-for-whatsapp",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Universal WhatsApp AI bot starter kit (Gemini / OpenAI-compatible) with RAM memory and optional Tavily web search.",
   "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RadhityaOG/AI-FOR-WHATSAPP.git"
+  },
   "scripts": {
     "start": "node index.js",
     "check": "node --check index.js && node --check providers/aiClient.js && node --check providers/gemini.js && node --check providers/openaiCompat.js && node --check lib/memory.js && node --check lib/search.js"
