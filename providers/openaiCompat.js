@@ -36,8 +36,9 @@ function extractText(content) {
 }
 
 async function postChat(endpoint, headers, body, timeoutMs) {
+  const safeTimeout = timeoutMs > 0 ? timeoutMs : 25_000;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const timer = setTimeout(() => controller.abort(), safeTimeout);
   try {
     const res = await fetch(endpoint, {
       method: 'POST',
