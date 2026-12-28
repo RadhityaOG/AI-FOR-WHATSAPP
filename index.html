@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI-FOR-WHATSAPP — Universal WhatsApp AI Starter Kit</title>
+  <title>AI-FOR-WHATSAPP — Universal WhatsApp AI Bot Starter Kit</title>
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/RadhityaOG/RadhityaOG/main/assets/IMG_7495.jpeg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,10 +39,6 @@
       --text: #0a0a0c;
       --muted: #52525b;
       --accent: #8b5cf6;
-      --warn-bg: rgba(217, 119, 6, 0.08);
-      --warn-border: rgba(217, 119, 6, 0.35);
-      --warn-title: #b45309;
-      --warn-text: #78350f;
     }
 
     html.dark {
@@ -52,10 +49,6 @@
       --border: rgba(255, 255, 255, 0.08);
       --text: #f5f5f7;
       --muted: #a1a1aa;
-      --warn-bg: rgba(120, 72, 16, 0.22);
-      --warn-border: rgba(217, 161, 56, 0.38);
-      --warn-title: #f5b942;
-      --warn-text: #e3c27b;
     }
 
     body {
@@ -112,13 +105,6 @@
       box-shadow: 0 16px 36px -22px rgba(139, 92, 246, 0.4);
     }
 
-    .notice-card {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
     .code-box {
       background: var(--surface-code);
       border: 1px solid var(--border);
@@ -134,16 +120,11 @@
       transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
     .delay-1 { transition-delay: 80ms; }
     .delay-2 { transition-delay: 160ms; }
     .delay-3 { transition-delay: 240ms; }
 
-    /* Marquee */
     .marquee-wrap {
       overflow: hidden;
       mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
@@ -158,57 +139,161 @@
       animation: marqueeScroll 26s linear infinite;
     }
 
-    .marquee-wrap:hover .marquee-track {
-      animation-play-state: paused;
-    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
 
     @keyframes marqueeScroll {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
     }
 
-    /* Smooth FAQ Accordion */
     .faq-body {
       display: grid;
       grid-template-rows: 0fr;
       transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .faq-item[data-open="true"] .faq-body {
-      grid-template-rows: 1fr;
-    }
-    .faq-inner {
-      overflow: hidden;
-    }
-    .faq-icon {
-      transition: transform 0.25s ease;
-    }
-    .faq-item[data-open="true"] .faq-icon {
-      transform: rotate(45deg);
+    .faq-item[data-open="true"] .faq-body { grid-template-rows: 1fr; }
+    .faq-inner { overflow: hidden; }
+    .faq-icon { transition: transform 0.25s ease; }
+    .faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); }
+
+    /* Unified Cross-Site Transition */
+    #ghn-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Toast */
-    .toast-hidden {
-      opacity: 0;
-      transform: translate(-50%, 16px);
+    #ghn-transition::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(480px circle at 50% 45%, rgba(139, 92, 246, 0.16), transparent 65%);
       pointer-events: none;
     }
-    .toast-visible {
+
+    #ghn-transition.active {
       opacity: 1;
-      transform: translate(-50%, 0);
+      pointer-events: all;
+    }
+
+    .ghn-t-mark {
+      position: relative;
+      display: flex;
+      height: 3.5rem;
+      width: 3.5rem;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(139, 92, 246, 0.45);
+      background: rgba(139, 92, 246, 0.14);
+      color: #8b5cf6;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      transform: scale(0.92);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.25);
+    }
+
+    .ghn-t-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ghn-t-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #ghn-transition.active .ghn-t-mark {
+      transform: scale(1);
+    }
+
+    .ghn-t-bar {
+      position: relative;
+      width: 7rem;
+      height: 2px;
+      overflow: hidden;
+      border-radius: 9999px;
+      background: rgba(139, 92, 246, 0.18);
+    }
+
+    .ghn-t-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: #8b5cf6;
+      border-radius: 9999px;
+      animation: ghnSlide 0.75s ease-in-out infinite alternate;
+    }
+
+    @keyframes ghnSlide {
+      from { transform: translateX(-10%); }
+      to { transform: translateX(135%); }
+    }
+
+    main {
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+    }
+
+    html.ghn-leaving main {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.99);
     }
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       .marquee-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: 100%; }
       .marquee-wrap { mask-image: none; -webkit-mask-image: none; }
-      .bento-card, .drawer-transition, .floating-glass, .faq-body, .faq-icon { transition: none !important; }
+      .bento-card, .drawer-transition, .floating-glass, .faq-body, .faq-icon, #ghn-transition, .ghn-t-mark, main { transition: none !important; }
+      .ghn-t-bar::after { animation: none !important; width: 100%; }
     }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#8b5cf6]/30 selection:text-white">
+  <div id="ghn-transition" aria-hidden="true">
+    <div class="ghn-t-mark">
+      <img
+        src="https://raw.githubusercontent.com/RadhityaOG/RadhityaOG/main/assets/IMG_7495.jpeg"
+        alt=""
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <span class="ghn-t-fallback">G</span>
+    </div>
+    <div class="ghn-t-bar"></div>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ghn-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+        if (sessionStorage.getItem('ghn-nav') === '1') {
+          document.getElementById('ghn-transition').classList.add('active');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <div class="bg-ambient" aria-hidden="true"></div>
 
-  <!-- Clean Floating Navbar (Profile Hub Style) -->
+  <!-- Clean Floating Navbar -->
   <div class="fixed top-4 left-0 right-0 z-40 px-4">
     <header
       id="floatingNav"
@@ -218,8 +303,14 @@
         href="https://radhityaog.github.io/"
         class="flex items-center gap-2.5 text-sm font-semibold tracking-tight transition hover:opacity-85"
       >
-        <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-[#8b5cf6]/35 bg-[#8b5cf6]/15 font-mono text-xs font-semibold text-[#8b5cf6]">
-          G
+        <span class="relative flex h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#8b5cf6]/40 bg-[#8b5cf6]/15">
+          <img
+            src="https://raw.githubusercontent.com/RadhityaOG/RadhityaOG/main/assets/IMG_7495.jpeg"
+            alt="RadhityaOG"
+            class="h-full w-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span style="display:none;" class="absolute inset-0 items-center justify-center font-mono text-xs font-semibold text-[#8b5cf6]">G</span>
         </span>
         <span>RadhityaOG</span>
       </a>
@@ -267,7 +358,7 @@
     </header>
   </div>
 
-  <!-- Overlay & Floating Slide-out Drawer (Garis 3) -->
+  <!-- Overlay & Floating Slide-out Drawer -->
   <div
     id="menuOverlay"
     class="fixed inset-0 z-50 hidden bg-black/60 opacity-0 backdrop-blur-sm transition-opacity duration-250"
@@ -298,34 +389,35 @@
 
       <nav class="mt-5 flex flex-col gap-1.5">
         <a
+          href="https://radhityaog.github.io/"
+          class="drawer-link flex items-center justify-between rounded-xl border border-transparent px-3.5 py-2.5 text-sm font-medium transition hover:border-[#8b5cf6]/35 hover:bg-[#8b5cf6]/10"
+        >
+          <span data-i18n="navProfile">Profile Hub</span>
+          <span class="font-mono text-xs text-[#8b5cf6]">→</span>
+        </a>
+        <a
           href="https://radhityaog.github.io/IPA-Libary/"
           class="drawer-link flex items-center justify-between rounded-xl border border-transparent px-3.5 py-2.5 text-sm font-medium transition hover:border-[#8b5cf6]/35 hover:bg-[#8b5cf6]/10"
         >
           <span>GHN Library (IPA Repo)</span>
           <span class="font-mono text-xs text-[#8b5cf6]">→</span>
         </a>
-        <a
-          href="#top"
-          class="drawer-link flex items-center justify-between rounded-xl border border-[#8b5cf6]/35 bg-[#8b5cf6]/10 px-3.5 py-2.5 text-sm font-medium"
-        >
-          <span>AI-FOR-WHATSAPP</span>
-          <span class="font-mono text-[10px] text-[#8b5cf6]">ACTIVE</span>
-        </a>
 
         <div class="my-2 border-t border-[var(--border)]"></div>
         <span data-i18n="navOnPage" class="px-3.5 pb-1 font-mono text-[10px] uppercase tracking-widest text-[var(--muted)]">Di Halaman Ini</span>
-        <a href="#features" data-i18n="navFeatures" class="drawer-link rounded-xl px-3.5 py-2 text-xs font-medium text-[var(--muted)] transition hover:bg-[#8b5cf6]/10 hover:text-[var(--text)]">Features</a>
-        <a href="#setup" data-i18n="navSetup" class="drawer-link rounded-xl px-3.5 py-2 text-xs font-medium text-[var(--muted)] transition hover:bg-[#8b5cf6]/10 hover:text-[var(--text)]">Setup Guide</a>
+        <a href="#features" data-i18n="navFeatures" class="drawer-link rounded-xl px-3.5 py-2 text-xs font-medium text-[var(--muted)] transition hover:bg-[#8b5cf6]/10 hover:text-[var(--text)]">Fitur Utama</a>
+        <a href="#setup" data-i18n="navSetup" class="drawer-link rounded-xl px-3.5 py-2 text-xs font-medium text-[var(--muted)] transition hover:bg-[#8b5cf6]/10 hover:text-[var(--text)]">Panduan Setup</a>
+        <a href="#commands" data-i18n="navCommands" class="drawer-link rounded-xl px-3.5 py-2 text-xs font-medium text-[var(--muted)] transition hover:bg-[#8b5cf6]/10 hover:text-[var(--text)]">Perintah PM2</a>
         <a href="#faq" data-i18n="navFaq" class="drawer-link rounded-xl px-3.5 py-2 text-xs font-medium text-[var(--muted)] transition hover:bg-[#8b5cf6]/10 hover:text-[var(--text)]">FAQ</a>
 
         <div class="my-2 border-t border-[var(--border)]"></div>
         <a
-          href="https://github.com/RadhityaOG"
+          href="https://github.com/RadhityaOG/AI-FOR-WHATSAPP"
           target="_blank"
           rel="noopener"
           class="drawer-link flex items-center justify-between rounded-xl border border-transparent px-3.5 py-2.5 text-sm font-medium text-[var(--muted)] transition hover:border-[var(--border)] hover:bg-[#8b5cf6]/10 hover:text-[var(--text)]"
         >
-          <span data-i18n="btnGithub">GitHub Profile</span>
+          <span data-i18n="btnRepo">GitHub Repo</span>
           <span class="font-mono text-xs opacity-60">↗</span>
         </a>
       </nav>
@@ -337,65 +429,45 @@
     </div>
   </aside>
 
-  <!-- Main Content (Original Centered Structure + Ambient Profile Palette) -->
+  <!-- Main Content -->
   <main id="top" class="mx-auto max-w-4xl px-4 pt-28 pb-16 sm:px-5">
 
     <!-- 1. Centered Hero -->
     <section class="reveal flex flex-col items-center text-center">
-      <span
-        data-i18n="heroBadge"
-        class="inline-flex items-center gap-2 rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-4 py-1.5 font-mono text-[11px] font-medium text-[#8b5cf6]"
-      >
-        Universal WhatsApp AI Starter Kit
+      <span class="inline-flex items-center gap-2 rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-4 py-1.5 font-mono text-[11px] font-medium text-[#8b5cf6]">
+        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#8b5cf6]"></span>
+        <span data-i18n="heroBadge">Open-source starter kit · Node.js 22</span>
       </span>
 
-      <h1
-        data-i18n="heroTitle"
-        class="mt-6 max-w-2xl text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl"
-      >
-        Build Your Own WhatsApp AI Bot.
+      <h1 class="mt-6 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
+        AI-FOR-WHATSAPP
       </h1>
 
       <p
         data-i18n="heroDesc"
         class="mt-5 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base"
       >
-        Starter kit Node.js ramah pemula yang support Gemini dan API kompatibel OpenAI, memori RAM per kontak, auto-pause pas lu bales manual, plus opsional live web search Tavily.
+        Starter kit bot WhatsApp AI universal berbasis Node.js &amp; Baileys yang ramah pemula. Support Google Gemini maupun OpenAI-compatible API, RAM memory per kontak, auto-pause, dan opsional Tavily web search.
       </p>
 
-      <!-- Pill CTA Buttons -->
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <button
-          type="button"
-          data-copy-clone
-          class="inline-flex items-center gap-2 rounded-full bg-[#8b5cf6] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#7c3aed]"
+        <a
+          href="#setup"
+          data-i18n="btnSetup"
+          class="inline-flex items-center rounded-full bg-[#8b5cf6] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#7c3aed]"
         >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="9" y="9" width="13" height="13" rx="2" />
-            <path stroke-linecap="round" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-          </svg>
-          <span data-i18n="btnCopyClone">Copy Clone Command</span>
-        </button>
+          Mulai Setup
+        </a>
 
         <a
           href="https://github.com/RadhityaOG/AI-FOR-WHATSAPP"
           target="_blank"
           rel="noopener"
-          data-i18n="btnViewGithub"
+          data-i18n="btnRepo"
           class="floating-glass inline-flex items-center rounded-full px-6 py-3 text-sm font-medium transition hover:border-[#8b5cf6]/50"
         >
-          View on GitHub
+          GitHub Repo
         </a>
-      </div>
-
-      <!-- Security & Usage Notice -->
-      <div class="notice-card mt-8 w-full max-w-xl rounded-2xl p-5 text-left">
-        <p data-i18n="noticeTitle" class="text-sm font-semibold text-[var(--warn-title)]">
-          Security &amp; Usage Notice
-        </p>
-        <p data-i18n="noticeBody" class="mt-1.5 text-sm leading-relaxed text-[var(--warn-text)]">
-          Selalu pakai nomor WhatsApp cadangan (jangan akun utama). Repo ini nggak nyediain VPS, API key, password, atau file session — setiap user siapin server dan key masing-masing.
-        </p>
       </div>
     </section>
 
@@ -403,101 +475,121 @@
     <section class="reveal mt-10">
       <div class="marquee-wrap py-3">
         <div class="marquee-track text-sm font-medium text-[var(--muted)]">
-          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>WhatsApp + Baileys</span>
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Node.js 22</span>
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Baileys WA</span>
           <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Google Gemini API</span>
           <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>OpenAI-Compatible</span>
-          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>RAM Memory</span>
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Per-Contact Memory</span>
           <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Auto-Pause</span>
-          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Tavily Web Search</span>
-          <!-- Duplicate for seamless loop -->
-          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>WhatsApp + Baileys</span>
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Tavily Search</span>
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>PM2 24/7</span>
+          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Node.js 22</span>
+          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Baileys WA</span>
           <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Google Gemini API</span>
           <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>OpenAI-Compatible</span>
-          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>RAM Memory</span>
+          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Per-Contact Memory</span>
           <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Auto-Pause</span>
-          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Tavily Web Search</span>
+          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Tavily Search</span>
+          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>PM2 24/7</span>
         </div>
       </div>
     </section>
 
-    <!-- 3. Features Cards (Original Stacked/Bento Layout) -->
+    <!-- 3. Features Bento -->
     <section id="features" class="mt-16 scroll-mt-24">
-      <div class="grid gap-4 md:grid-cols-12">
-        <!-- Multi-Provider AI Router -->
+      <h2
+        data-i18n="featuresHeading"
+        class="reveal text-center text-3xl font-bold tracking-tight sm:text-4xl"
+      >
+        Features built in.
+      </h2>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-12">
         <article class="bento-card reveal md:col-span-7 rounded-3xl p-6 sm:p-7">
-          <h2 data-i18n="feat1Title" class="text-xl font-bold tracking-tight">
-            Multi-Provider AI Router
-          </h2>
+          <h3 data-i18n="feat1Title" class="text-xl font-bold tracking-tight">
+            Multi-Provider AI
+          </h3>
           <p data-i18n="feat1Desc" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
-            Ganti antara Google Gemini dan endpoint kompatibel OpenAI langsung dari <code class="font-mono text-xs text-[#8b5cf6]">.env</code> — nggak perlu ubah logika inti bot.
+            Bebas pakai Google Gemini API atau endpoint OpenAI-compatible lewat file <code class="font-mono text-xs text-[#8b5cf6]">.env</code>. Ganti provider atau model tinggal ubah konfigurasi tanpa bongkar ulang kode.
           </p>
           <div class="mt-5 flex flex-wrap gap-2">
-            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 font-mono text-xs text-[var(--muted)]">gemini</span>
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 font-mono text-xs text-[var(--muted)]">gemini-api</span>
             <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 font-mono text-xs text-[var(--muted)]">openai-compat</span>
-            <span class="rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-3.5 py-1.5 font-mono text-xs text-[#8b5cf6]">auto-fallback</span>
+            <span class="rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-3.5 py-1.5 font-mono text-xs text-[#8b5cf6]">.env</span>
           </div>
         </article>
 
-        <!-- 24/7 VPS + PM2 Ready -->
         <article class="bento-card reveal delay-1 md:col-span-5 flex flex-col justify-center rounded-3xl p-6 sm:p-7">
-          <div class="text-5xl font-bold tracking-tight text-[#8b5cf6]">24/7</div>
-          <h2 data-i18n="feat2Title" class="mt-3 text-lg font-bold tracking-tight">
-            VPS + PM2 Ready
-          </h2>
-          <p data-i18n="feat2Desc" class="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
-            Jalan mulus di VPS Ubuntu atau Debian spek hemat 1 vCPU / 1 GB RAM.
+          <div class="text-5xl font-bold tracking-tight text-[#8b5cf6]">
+            <span class="counter" data-target="24">0</span>/7
+          </div>
+          <h3 data-i18n="statTitle" class="mt-3 text-lg font-bold tracking-tight">
+            Jalan di Background
+          </h3>
+          <p data-i18n="statDesc" class="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
+            Dijalankan lewat PM2 di Linux VPS biar bot tetap hidup walau laptop atau HP lu lagi mati.
           </p>
         </article>
 
-        <!-- RAM Memory & Auto-Pause -->
         <article class="bento-card reveal delay-2 md:col-span-6 rounded-3xl p-6 sm:p-7">
-          <h2 data-i18n="feat3Title" class="text-xl font-bold tracking-tight">
+          <h3 data-i18n="feat2Title" class="text-xl font-bold tracking-tight">
             RAM Memory &amp; Auto-Pause
-          </h2>
-          <p data-i18n="feat3Desc" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
-            Nyimpan konteks obrolan terbaru per kontak di RAM dan otomatis pause tiap kali lu bales chat secara manual dari HP.
+          </h3>
+          <p data-i18n="feat2Desc" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
+            Nyimpen konteks obrolan per kontak langsung di RAM biar nggak kecampur. Kalau lu bales manual di chat, bot otomatis jeda biar nggak nyela pembicaraan.
           </p>
         </article>
 
-        <!-- What You Need Before Starting -->
         <article class="bento-card reveal delay-3 md:col-span-6 rounded-3xl p-6 sm:p-7">
-          <h2 data-i18n="feat4Title" class="text-xl font-bold tracking-tight">
-            What You Need Before Starting
-          </h2>
-          <p data-i18n="feat4Desc" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
-            Siapin kebutuhan ini dulu sebelum masuk ke tab setup di bawah:
+          <h3 data-i18n="feat3Title" class="text-xl font-bold tracking-tight">
+            Custom Persona &amp; Web Search
+          </h3>
+          <p data-i18n="feat3Desc" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
+            Atur gaya bahasa bot bebas lewat <code class="font-mono text-xs text-[#8b5cf6]">persona.txt</code>, plus dukungan opsional Tavily biar bot bisa nyari info terbaru:
           </p>
           <div class="mt-5 flex flex-wrap gap-2">
-            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium">GitHub Account</span>
-            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium">Linux VPS</span>
-            <span data-i18n="chipWa" class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium">Nomor WA Cadangan</span>
-            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium">API Key</span>
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 font-mono text-xs font-medium">persona.txt</span>
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 font-mono text-xs font-medium">tavily-search</span>
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 font-mono text-xs font-medium">auto-pause</span>
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 font-mono text-xs font-medium">ram-memory</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 4. Step-by-step Setup Guide (Tabbed Card + Non-Overlapping Code Copy) -->
+    <!-- 4. Tabbed Setup Guide -->
     <section id="setup" class="mt-20 scroll-mt-24">
       <h2
         data-i18n="setupHeading"
         class="reveal text-center text-3xl font-bold tracking-tight sm:text-4xl"
       >
-        Step-by-step setup guide.
+        Setup guide.
       </h2>
 
       <div class="bento-card reveal mt-8 rounded-3xl p-5 sm:p-7">
         <div role="tablist" aria-label="Setup guide tabs" class="flex flex-wrap gap-2 border-b border-[var(--border)] pb-4">
-          <button type="button" role="tab" data-tab="ssh" class="tab-btn rounded-full px-4 py-2 text-xs font-semibold transition">1. SSH &amp; VPS</button>
-          <button type="button" role="tab" data-tab="install" class="tab-btn rounded-full px-4 py-2 text-xs font-semibold transition">2. Install &amp; Clone</button>
-          <button type="button" role="tab" data-tab="config" class="tab-btn rounded-full px-4 py-2 text-xs font-semibold transition">3. Config</button>
+          <button type="button" role="tab" data-tab="server" class="tab-btn rounded-full px-4 py-2 text-xs font-semibold transition">1. Server &amp; Node</button>
+          <button type="button" role="tab" data-tab="config" class="tab-btn rounded-full px-4 py-2 text-xs font-semibold transition">2. .env &amp; Persona</button>
+          <button type="button" role="tab" data-tab="run" class="tab-btn rounded-full px-4 py-2 text-xs font-semibold transition">3. Run &amp; Pair</button>
         </div>
 
-        <ol id="tabContent" class="mt-6 space-y-5 text-sm leading-relaxed"></ol>
+        <ol id="tabContent" class="mt-6 space-y-5 text-sm leading-relaxed text-[var(--muted)]"></ol>
       </div>
     </section>
 
-    <!-- 5. Frequently Asked Questions -->
+    <!-- 5. Daily PM2 Commands -->
+    <section id="commands" class="mt-20 scroll-mt-24">
+      <h2
+        data-i18n="commandsHeading"
+        class="reveal text-center text-3xl font-bold tracking-tight sm:text-4xl"
+      >
+        Daily PM2 commands.
+      </h2>
+
+      <div id="cmdList" class="reveal mt-8 grid gap-3 sm:grid-cols-2"></div>
+    </section>
+
+    <!-- 6. FAQ Accordion -->
     <section id="faq" class="mt-20 scroll-mt-24">
       <h2
         data-i18n="faqHeading"
@@ -505,29 +597,16 @@
       >
         Frequently Asked Questions
       </h2>
-
       <div id="faqList" class="reveal mt-8 divide-y divide-[var(--border)] border-y border-[var(--border)]"></div>
     </section>
   </main>
 
   <footer class="border-t border-[var(--border)] py-10 text-center text-xs leading-relaxed text-[var(--muted)]">
-    <p>Built by <span class="font-semibold text-[var(--text)]">RadhityaOG</span> · MIT Licensed open-source starter kit.</p>
-    <p class="mt-1">Copyright © 2026 AI-FOR-WHATSAPP. All rights reserved.</p>
+    <p>Built by <span class="font-semibold text-[var(--text)]">RadhityaOG</span> · Unified GitHub Pages ecosystem · Bandung, ID.</p>
+    <p class="mt-1">Copyright © 2026 RadhityaOG. All rights reserved.</p>
   </footer>
 
-  <!-- Toast -->
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="toast-hidden fixed bottom-6 left-1/2 z-50 rounded-full border border-[#8b5cf6]/40 bg-[var(--surface-solid)] px-4 py-2 font-mono text-xs text-[#8b5cf6] shadow-xl transition-all duration-250"
-  >
-    Copied
-  </div>
-
   <script>
-    const CLONE_CMD = 'git clone https://github.com/RadhityaOG/AI-FOR-WHATSAPP.git';
-
     const safeStorage = {
       get(key) { try { return localStorage.getItem(key); } catch { return null; } },
       set(key, val) { try { localStorage.setItem(key, val); } catch {} },
@@ -537,155 +616,230 @@
       id: {
         navEcosystem: 'Ekosistem',
         navSubtitle: 'Semua web jalan terpisah, tapi nyambung lewat satu navigasi.',
+        navProfile: 'Profile Hub',
         navOnPage: 'Di Halaman Ini',
-        navFeatures: 'Features',
-        navSetup: 'Setup Guide',
+        navFeatures: 'Fitur Utama',
+        navSetup: 'Panduan Setup',
+        navCommands: 'Perintah PM2',
         navFaq: 'FAQ',
-        btnGithub: 'GitHub Profile',
-        heroBadge: 'Universal WhatsApp AI Starter Kit',
-        heroTitle: 'Build Your Own WhatsApp AI Bot.',
-        heroDesc: 'Starter kit Node.js ramah pemula yang support Gemini dan API kompatibel OpenAI, memori RAM per kontak, auto-pause pas lu bales manual, plus opsional live web search Tavily.',
-        btnCopyClone: 'Copy Clone Command',
-        btnViewGithub: 'View on GitHub',
-        noticeTitle: 'Security & Usage Notice',
-        noticeBody: 'Selalu pakai nomor WhatsApp cadangan (jangan akun utama). Repo ini nggak nyediain VPS, API key, password, atau file session — setiap user siapin server dan key masing-masing.',
-        feat1Title: 'Multi-Provider AI Router',
-        feat1Desc: 'Ganti antara Google Gemini dan endpoint kompatibel OpenAI langsung dari .env — nggak perlu ubah logika inti bot.',
-        feat2Title: 'VPS + PM2 Ready',
-        feat2Desc: 'Jalan mulus di VPS Ubuntu atau Debian spek hemat 1 vCPU / 1 GB RAM.',
-        feat3Title: 'RAM Memory & Auto-Pause',
-        feat3Desc: 'Nyimpan konteks obrolan terbaru per kontak di RAM dan otomatis pause tiap kali lu bales chat secara manual dari HP.',
-        feat4Title: 'What You Need Before Starting',
-        feat4Desc: 'Siapin kebutuhan ini dulu sebelum masuk ke tab setup di bawah:',
-        chipWa: 'Nomor WA Cadangan',
-        setupHeading: 'Step-by-step setup guide.',
+        btnRepo: 'GitHub Repo',
+        heroBadge: 'Open-source starter kit · Node.js 22',
+        heroDesc: 'Starter kit bot WhatsApp AI universal berbasis Node.js & Baileys yang ramah pemula. Support Google Gemini maupun OpenAI-compatible API, RAM memory per kontak, auto-pause, dan opsional Tavily web search.',
+        btnSetup: 'Mulai Setup',
+        featuresHeading: 'Features built in.',
+        feat1Title: 'Multi-Provider AI',
+        feat1Desc: 'Bebas pakai Google Gemini API atau endpoint OpenAI-compatible lewat file .env. Ganti provider atau model tinggal ubah konfigurasi tanpa bongkar ulang kode.',
+        statTitle: 'Jalan di Background',
+        statDesc: 'Dijalankan lewat PM2 di Linux VPS biar bot tetap hidup walau laptop atau HP lu lagi mati.',
+        feat2Title: 'RAM Memory & Auto-Pause',
+        feat2Desc: 'Nyimpen konteks obrolan per kontak langsung di RAM biar nggak kecampur. Kalau lu bales manual di chat, bot otomatis jeda biar nggak nyela pembicaraan.',
+        feat3Title: 'Custom Persona & Web Search',
+        feat3Desc: 'Atur gaya bahasa bot bebas lewat persona.txt, plus dukungan opsional Tavily biar bot bisa nyari info terbaru:',
+        setupHeading: 'Setup guide.',
+        commandsHeading: 'Daily PM2 commands.',
         faqHeading: 'Frequently Asked Questions',
-        toastClone: 'Perintah git clone berhasil disalin.',
-        toastCode: 'Kode berhasil disalin.',
-        copyBtn: 'Copy',
       },
       en: {
         navEcosystem: 'Ecosystem',
         navSubtitle: 'Separate repos, unified under one navigation.',
+        navProfile: 'Profile Hub',
         navOnPage: 'On This Page',
         navFeatures: 'Features',
         navSetup: 'Setup Guide',
+        navCommands: 'PM2 Commands',
         navFaq: 'FAQ',
-        btnGithub: 'GitHub Profile',
-        heroBadge: 'Universal WhatsApp AI Starter Kit',
-        heroTitle: 'Build Your Own WhatsApp AI Bot.',
-        heroDesc: 'A clean, beginner-friendly Node.js starter kit supporting Gemini and OpenAI-compatible APIs, per-contact RAM memory, manual-reply auto-pause, and optional Tavily live web search.',
-        btnCopyClone: 'Copy Clone Command',
-        btnViewGithub: 'View on GitHub',
-        noticeTitle: 'Security & Usage Notice',
-        noticeBody: 'Always use a spare WhatsApp number (not your main account). This repo does not include a VPS, API keys, passwords, or session files — every user sets up their own server and keys.',
-        feat1Title: 'Multi-Provider AI Router',
-        feat1Desc: 'Switch between Google Gemini and any OpenAI-compatible endpoint straight from .env — no need to rewrite core bot logic.',
-        feat2Title: 'VPS + PM2 Ready',
-        feat2Desc: 'Runs smoothly on any 1 vCPU / 1 GB RAM Ubuntu or Debian VPS.',
-        feat3Title: 'RAM Memory & Auto-Pause',
-        feat3Desc: 'Keeps recent chat context per contact in RAM and pauses automatically whenever you reply manually from your phone.',
-        feat4Title: 'What You Need Before Starting',
-        feat4Desc: 'Prepare these tools on your own before jumping into the setup tabs below:',
-        chipWa: 'Spare WA Number',
-        setupHeading: 'Step-by-step setup guide.',
+        btnRepo: 'GitHub Repo',
+        heroBadge: 'Open-source starter kit · Node.js 22',
+        heroDesc: 'Beginner-friendly universal WhatsApp AI bot starter kit powered by Node.js & Baileys. Supports Google Gemini and OpenAI-compatible APIs, per-contact RAM memory, auto-pause, and optional Tavily web search.',
+        btnSetup: 'Get Started',
+        featuresHeading: 'Features built in.',
+        feat1Title: 'Multi-Provider AI',
+        feat1Desc: 'Switch between Google Gemini API or any OpenAI-compatible endpoint inside your .env file without rewriting bot logic.',
+        statTitle: 'Always-On Background',
+        statDesc: 'Managed by PM2 on a Linux VPS so the bot keeps replying even when your phone or laptop is offline.',
+        feat2Title: 'RAM Memory & Auto-Pause',
+        feat2Desc: 'Keeps chat context per contact directly in RAM. When you reply manually in a thread, the bot pauses automatically so it stays out of your way.',
+        feat3Title: 'Custom Persona & Web Search',
+        feat3Desc: 'Shape the tone inside persona.txt, with optional Tavily search support for fresh answers:',
+        setupHeading: 'Setup guide.',
+        commandsHeading: 'Daily PM2 commands.',
         faqHeading: 'Frequently Asked Questions',
-        toastClone: 'Clone command copied to clipboard.',
-        toastCode: 'Snippet copied to clipboard.',
-        copyBtn: 'Copy',
       },
     };
 
     const setupTabs = {
       id: {
-        ssh: [
-          { title: 'Buat akun GitHub & sewa Linux VPS:', body: 'Pakai Ubuntu atau Debian yang aktif 24/7 (minimal 1 vCPU, 1 GB RAM). Hosting statis kayak GitHub Pages atau Netlify nggak bisa jalanin bot ini.' },
-          { title: 'Install aplikasi SSH di HP:', body: 'Pakai Termius (iPhone & Android) atau Termux (Android). Aplikasi ini cuma buat remote ke VPS — bot tetap jalan di server.' },
-          { title: 'Konek lewat Termius:', body: 'Tap New Host, isi Hostname pake IP VPS, Port 22, lalu masukin username dan password server.' },
-          { title: 'Atau konek lewat Termux (Android):', label: 'termux', code: 'pkg update && pkg install openssh\nssh VPS_USER@VPS_IP' },
-        ],
-        install: [
-          { title: 'Install Node.js LTS & PM2:', body: 'Pastikan Node.js versi terbaru terpasang di VPS lalu tambahkan PM2 supaya bot nyala terus 24/7.', label: 'bash', code: 'curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -\nsudo apt-get install -y nodejs git\nsudo npm install -g pm2' },
-          { title: 'Clone repo & install dependency:', body: 'Masuk ke folder project lalu install paket yang dibutuhin.', label: 'bash', code: 'git clone https://github.com/RadhityaOG/AI-FOR-WHATSAPP.git\ncd AI-FOR-WHATSAPP\nnpm install' },
-          { title: 'Jalankan & pantau via PM2:', body: 'Sesuaikan nama entry file di package.json atau repo lu sebelum start.', label: 'bash', code: 'pm2 start npm --name "wa-bot" -- start\npm2 save\npm2 logs wa-bot' },
+        server: [
+          {
+            title: 'Siapin Linux VPS & Node.js 22:',
+            body: 'Pastikan VPS Ubuntu/Debian lu udah terpasang Node.js 22 dan PM2 secara global.',
+            code: 'node -v\nnpm install -g pm2',
+          },
+          {
+            title: 'Clone repository:',
+            body: 'Unduh source code starter kit langsung dari GitHub.',
+            code: 'git clone https://github.com/RadhityaOG/AI-FOR-WHATSAPP.git\ncd AI-FOR-WHATSAPP',
+          },
+          {
+            title: 'Install dependency:',
+            body: 'Jalankan npm install buat narik Baileys dan package pendukung lainnya.',
+            code: 'npm install',
+          },
         ],
         config: [
-          { title: 'Siapkan file .env:', body: 'Salin template env jika ada, lalu isi API key Gemini atau endpoint kompatibel OpenAI (dan opsional Tavily key).', label: 'bash', code: 'cp .env.example .env\nnano .env' },
-          { title: 'Atur persona bot di persona.txt:', body: 'Ubah gaya bahasa dan aturan balasan langsung di file persona.txt.', label: 'bash', code: 'nano persona.txt' },
-          { title: 'Restart bot setiap kali ubah config:', body: 'Perubahan .env atau persona.txt baru terbaca setelah proses PM2 di-restart.', label: 'bash', code: 'pm2 restart wa-bot' },
+          {
+            title: 'Salin file .env:',
+            body: 'Buat file environment dari template kalau tersedia di repo, lalu isi API key Gemini atau endpoint OpenAI-compatible lu.',
+            code: 'cp .env.example .env\nnano .env',
+          },
+          {
+            title: 'Atur Tavily Search (opsional):',
+            body: 'Kalau mau bot bisa nyari informasi terkini di web, tambahin API key Tavily sesuai dokumentasi README repo.',
+          },
+          {
+            title: 'Edit persona.txt:',
+            body: 'Sesuaikan karakter, panggilan, aturan bahasa, dan batasan jawaban bot biar sesuai kebutuhan lu.',
+            code: 'nano persona.txt',
+          },
+        ],
+        run: [
+          {
+            title: 'Jalankan pertama kali & pairing:',
+            body: 'Start bot lewat terminal dulu buat mastiin QR atau pairing code WhatsApp muncul lancar tanpa error config.',
+            code: 'pm2 start index.js --name wa-ai-bot\npm2 logs wa-ai-bot',
+          },
+          {
+            title: 'Simpan startup PM2:',
+            body: 'Biar bot otomatis nyala lagi kalau VPS sempat reboot.',
+            code: 'pm2 save',
+          },
+          {
+            title: 'Cek dokumentasi lengkap:',
+            body: 'Kalau nama file entrypoint atau variabel .env beda, selalu ikutin panduan terbaru di README repository GitHub.',
+          },
         ],
       },
       en: {
-        ssh: [
-          { title: 'Create a GitHub account & rent a Linux VPS:', body: 'Use Ubuntu or Debian running 24/7 (1 vCPU, 1 GB RAM). Static hosts like GitHub Pages or Netlify cannot run this bot.' },
-          { title: 'Download an SSH client on your phone:', body: 'Use Termius (iPhone & Android) or Termux (Android). These apps only remote into your VPS — the bot runs on the server.' },
-          { title: 'Connect via Termius:', body: 'Add a New Host, set Hostname to your VPS IP, Port 22, and fill in your username & password.' },
-          { title: 'Or connect via Termux (Android):', label: 'termux', code: 'pkg update && pkg install openssh\nssh VPS_USER@VPS_IP' },
-        ],
-        install: [
-          { title: 'Install Node.js LTS & PM2:', body: 'Make sure a current Node.js LTS release and PM2 are installed so your bot stays alive 24/7.', label: 'bash', code: 'curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -\nsudo apt-get install -y nodejs git\nsudo npm install -g pm2' },
-          { title: 'Clone the repo & install dependencies:', body: 'Move into the cloned folder and install Node packages.', label: 'bash', code: 'git clone https://github.com/RadhityaOG/AI-FOR-WHATSAPP.git\ncd AI-FOR-WHATSAPP\nnpm install' },
-          { title: 'Start & monitor with PM2:', body: 'Check the entry script in your package.json before running start.', label: 'bash', code: 'pm2 start npm --name "wa-bot" -- start\npm2 save\npm2 logs wa-bot' },
+        server: [
+          {
+            title: 'Prepare Linux VPS & Node.js 22:',
+            body: 'Make sure your Ubuntu/Debian VPS has Node.js 22 installed along with global PM2.',
+            code: 'node -v\nnpm install -g pm2',
+          },
+          {
+            title: 'Clone the repository:',
+            body: 'Pull the starter kit directly from GitHub.',
+            code: 'git clone https://github.com/RadhityaOG/AI-FOR-WHATSAPP.git\ncd AI-FOR-WHATSAPP',
+          },
+          {
+            title: 'Install dependencies:',
+            body: 'Install Baileys and all required packages.',
+            code: 'npm install',
+          },
         ],
         config: [
-          { title: 'Configure your .env file:', body: 'Copy the example env file if included, then add your Gemini or OpenAI-compatible API key (plus optional Tavily key).', label: 'bash', code: 'cp .env.example .env\nnano .env' },
-          { title: 'Customize persona.txt:', body: 'Edit the tone, rules, and reply style inside persona.txt.', label: 'bash', code: 'nano persona.txt' },
-          { title: 'Restart PM2 after edits:', body: 'Changes in .env or persona.txt apply once the PM2 process restarts.', label: 'bash', code: 'pm2 restart wa-bot' },
+          {
+            title: 'Create your .env file:',
+            body: 'Copy the environment template if included, then fill in your Gemini or OpenAI-compatible API key.',
+            code: 'cp .env.example .env\nnano .env',
+          },
+          {
+            title: 'Configure Tavily Search (optional):',
+            body: 'Add a Tavily key if you want real-time web lookup, following the exact key names inside the repository README.',
+          },
+          {
+            title: 'Customize persona.txt:',
+            body: 'Define tone, greeting rules, language style, and boundaries for how your bot replies.',
+            code: 'nano persona.txt',
+          },
+        ],
+        run: [
+          {
+            title: 'Start & pair WhatsApp:',
+            body: 'Boot the process via PM2 and watch logs for pairing prompts or configuration warnings.',
+            code: 'pm2 start index.js --name wa-ai-bot\npm2 logs wa-ai-bot',
+          },
+          {
+            title: 'Persist PM2 process list:',
+            body: 'Save the running process so you can restore it cleanly after server restarts.',
+            code: 'pm2 save',
+          },
+          {
+            title: 'Follow latest README:',
+            body: 'Always cross-check exact entrypoint names and .env keys inside the GitHub repository README.',
+          },
         ],
       },
+    };
+
+    const pm2Commands = {
+      id: [
+        { cmd: 'pm2 status', desc: 'Cek apakah bot lagi online, error, atau restart terus.' },
+        { cmd: 'pm2 logs wa-ai-bot', desc: 'Pantau log pesan masuk, pairing code, dan error API.' },
+        { cmd: 'pm2 restart wa-ai-bot', desc: 'Terapkan perubahan setelah edit .env atau persona.txt.' },
+        { cmd: 'pm2 stop wa-ai-bot', desc: 'Berhentiin bot sementara tanpa ngehapus prosesnya.' },
+      ],
+      en: [
+        { cmd: 'pm2 status', desc: 'Check whether the bot is online, stopped, or crash-looping.' },
+        { cmd: 'pm2 logs wa-ai-bot', desc: 'Inspect live output, pairing prompts, and API errors.' },
+        { cmd: 'pm2 restart wa-ai-bot', desc: 'Reload changes after editing .env or persona.txt.' },
+        { cmd: 'pm2 stop wa-ai-bot', desc: 'Temporarily pause the bot without deleting the PM2 entry.' },
+      ],
     };
 
     const faqData = {
       id: [
-        { q: 'Do Termius or Termux run the bot 24/7?', a: 'Nggak. Termius atau Termux cuma dipakai buat remote SSH. Yang ngejalanin bot 24/7 itu Linux VPS lu lewat PM2, jadi aman ditutup kapan aja.' },
-        { q: 'Why does it say HTTP 429 or quota exceeded?', a: 'Artinya batas request per menit atau kuota harian API key lu lagi habis. Tunggu reset, ganti ke model/endpoint cadangan, atau cek dashboard provider API lu.' },
-        { q: "My edits to persona.txt didn't change the bot replies.", a: 'Restart proses bot lewat `pm2 restart wa-bot` biar file persona yang baru ke-load ulang ke memori, lalu cek lagi lewat log.' },
-        { q: 'How do I switch to a different WhatsApp number?', a: 'Hentikan bot di PM2, hapus folder session/auth lama di VPS (jangan lupa backup kalau perlu), lalu jalankan ulang bot buat pairing nomor cadangan baru.' },
+        { q: 'Bisa pakai API gratis nggak?', a: 'Bisa, terutama lewat tier gratis Google Gemini atau endpoint OpenAI-compatible tertentu. Perhatiin aja limit request-nya biar nggak sering kena error HTTP 429.' },
+        { q: 'Aman buat nomor WhatsApp pribadi?', a: 'Baileys itu library unofficial, jadi selalu ada risiko pembatasan dari WhatsApp. Paling aman tes dulu pakai nomor cadangan sebelum dipasang ke nomor utama.' },
+        { q: 'Harus nyalain laptop 24 jam?', a: 'Nggak perlu. Justru setup yang disaranin pakai Linux VPS murah plus PM2 biar bot tetep standby walau device lu mati.' },
+        { q: 'Gimana cara kerja fitur auto-pause?', a: 'Saat lu ngebales chat langsung dari HP secara manual, bot bakal otomatis jeda di chat itu biar nggak nimbrung di tengah obrolan lu.' },
+        { q: 'Kalau nemu bug atau error setup lapor ke mana?', a: 'Buka tab Issues di repository GitHub AI-FOR-WHATSAPP sambil lampirin potongan error log-nya biar gampang dibantu.' },
       ],
       en: [
-        { q: 'Do Termius or Termux run the bot 24/7?', a: 'No. Termius and Termux are only SSH clients. Your Linux VPS + PM2 keep the bot running 24/7 even when you close the app on your phone.' },
-        { q: 'Why does it say HTTP 429 or quota exceeded?', a: 'Your API key hit a rate limit or daily quota ceiling. Wait for the reset window, switch to a fallback model/provider, or check your API provider usage dashboard.' },
-        { q: "My edits to persona.txt didn't change the bot replies.", a: 'Restart the bot process with `pm2 restart wa-bot` so the updated persona file reloads into memory, then verify via PM2 logs.' },
-        { q: 'How do I switch to a different WhatsApp number?', a: 'Stop the bot in PM2, remove the existing local session/auth folder on your VPS, and restart the bot to pair a new spare number.' },
+        { q: 'Can I run it with free API tiers?', a: 'Yes — free Gemini or OpenAI-compatible tiers work, just keep an eye on rate limits so you do not hit HTTP 429 errors under heavy chat traffic.' },
+        { q: 'Is it safe for a primary WhatsApp number?', a: 'Baileys is an unofficial client, so account restrictions are always possible. Test with a secondary number first before linking your main account.' },
+        { q: 'Do I need to leave my laptop on 24/7?', a: 'No. Running it on a lightweight Linux VPS under PM2 keeps the bot online independently.' },
+        { q: 'How does auto-pause behave?', a: 'Whenever you reply manually in a conversation, the bot pauses itself in that thread so it does not talk over you.' },
+        { q: 'Where should I report bugs or setup issues?', a: 'Open an Issue on the AI-FOR-WHATSAPP GitHub repository and include the relevant error log.' },
       ],
     };
 
-    let currentLang = safeStorage.get('ghn-lang') || 'id';
-    let currentTab = 'ssh';
+    function copyText(text, btn) {
+      const done = () => {
+        const original = btn.dataset.label || btn.textContent;
+        btn.dataset.label = original;
+        btn.textContent = currentLang === 'id' ? 'Disalin' : 'Copied';
+        btn.classList.add('text-[#8b5cf6]', 'border-[#8b5cf6]/50');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('text-[#8b5cf6]', 'border-[#8b5cf6]/50');
+        }, 1400);
+      };
 
-    // Toast & Clipboard
-    const toast = document.getElementById('toast');
-    let toastTimer;
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.remove('toast-hidden');
-      toast.classList.add('toast-visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('toast-visible');
-        toast.classList.add('toast-hidden');
-      }, 2400);
-    }
-
-    async function copyText(text, message) {
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        temp.remove();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
       }
-      showToast(message || translations[currentLang].toastCode);
     }
 
-    document.querySelectorAll('[data-copy-clone]').forEach((btn) => {
-      btn.addEventListener('click', () => copyText(CLONE_CMD, translations[currentLang].toastClone));
-    });
+    function fallbackCopy(text, cb) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        cb();
+      } catch {}
+    }
 
-    // Render Setup Tabs (with fixed non-overlapping code header bar)
+    let currentLang = safeStorage.get('ghn-lang') || 'id';
+    let currentTab = 'server';
+
     const tabContent = document.getElementById('tabContent');
     const tabButtons = document.querySelectorAll('.tab-btn');
 
@@ -708,57 +862,80 @@
         num.className = 'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 font-mono text-xs font-semibold text-[#8b5cf6]';
         num.textContent = String(idx + 1);
 
-        const right = document.createElement('div');
-        right.className = 'min-w-0 flex-1';
+        const bodyWrap = document.createElement('div');
+        bodyWrap.className = 'min-w-0 flex-1';
 
         const p = document.createElement('p');
-        p.className = 'text-sm text-[var(--muted)]';
+        p.className = 'pt-1 text-sm text-[var(--muted)]';
         const strong = document.createElement('strong');
         strong.className = 'font-semibold text-[var(--text)]';
         strong.textContent = step.title + ' ';
         p.appendChild(strong);
-        if (step.body) p.appendChild(document.createTextNode(step.body));
-        right.appendChild(p);
+        p.appendChild(document.createTextNode(step.body));
+        bodyWrap.appendChild(p);
 
         if (step.code) {
-          const box = document.createElement('div');
-          box.className = 'code-box mt-3 overflow-hidden rounded-2xl';
-
-          const header = document.createElement('div');
-          header.className = 'flex items-center justify-between border-b border-[var(--border)] px-4 py-2';
-          const lbl = document.createElement('span');
-          lbl.className = 'font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]';
-          lbl.textContent = step.label || 'shell';
-          const cbtn = document.createElement('button');
-          cbtn.type = 'button';
-          cbtn.className = 'rounded-lg border border-[var(--border)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text)] transition hover:border-[#8b5cf6]/60 hover:text-[#8b5cf6]';
-          cbtn.textContent = translations[currentLang].copyBtn;
-          cbtn.addEventListener('click', () => copyText(step.code, translations[currentLang].toastCode));
-          header.appendChild(lbl);
-          header.appendChild(cbtn);
+          const codeBox = document.createElement('div');
+          codeBox.className = 'code-box mt-3 flex items-start justify-between gap-3 rounded-2xl p-3.5';
 
           const pre = document.createElement('pre');
-          pre.className = 'overflow-x-auto px-4 py-3.5 font-mono text-xs leading-relaxed text-[var(--text)]';
-          const code = document.createElement('code');
-          code.textContent = step.code;
-          pre.appendChild(code);
+          pre.className = 'min-w-0 flex-1 overflow-x-auto font-mono text-xs leading-relaxed text-[var(--text)]';
+          const codeEl = document.createElement('code');
+          codeEl.textContent = step.code;
+          pre.appendChild(codeEl);
 
-          box.appendChild(header);
-          box.appendChild(pre);
-          right.appendChild(box);
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'shrink-0 rounded-lg border border-[var(--border)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--muted)] transition hover:border-[#8b5cf6]/50 hover:text-[var(--text)]';
+          copyBtn.textContent = currentLang === 'id' ? 'Salin' : 'Copy';
+          copyBtn.addEventListener('click', () => copyText(step.code, copyBtn));
+
+          codeBox.appendChild(pre);
+          codeBox.appendChild(copyBtn);
+          bodyWrap.appendChild(codeBox);
         }
 
         li.appendChild(num);
-        li.appendChild(right);
+        li.appendChild(bodyWrap);
         tabContent.appendChild(li);
       });
     }
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener('click', () => renderTab(btn.getAttribute('data-tab')));
-    });
+    tabButtons.forEach((btn) => btn.addEventListener('click', () => renderTab(btn.getAttribute('data-tab'))));
 
-    // Render FAQ Accordion (generous spacing, crisp + rotation)
+    const cmdList = document.getElementById('cmdList');
+    function renderCommands() {
+      cmdList.textContent = '';
+      pm2Commands[currentLang].forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'bento-card flex flex-col justify-between gap-3 rounded-2xl p-5';
+
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-2';
+
+        const code = document.createElement('code');
+        code.className = 'min-w-0 overflow-x-auto font-mono text-xs font-medium text-[#8b5cf6]';
+        code.textContent = item.cmd;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'shrink-0 rounded-lg border border-[var(--border)] px-2.5 py-1 font-mono text-[11px] text-[var(--muted)] transition hover:border-[#8b5cf6]/50 hover:text-[var(--text)]';
+        copyBtn.textContent = currentLang === 'id' ? 'Salin' : 'Copy';
+        copyBtn.addEventListener('click', () => copyText(item.cmd, copyBtn));
+
+        top.appendChild(code);
+        top.appendChild(copyBtn);
+
+        const desc = document.createElement('p');
+        desc.className = 'text-xs leading-relaxed text-[var(--muted)]';
+        desc.textContent = item.desc;
+
+        card.appendChild(top);
+        card.appendChild(desc);
+        cmdList.appendChild(card);
+      });
+    }
+
     const faqList = document.getElementById('faqList');
     function renderFaq() {
       faqList.textContent = '';
@@ -776,18 +953,15 @@
         const qText = document.createElement('span');
         qText.className = 'text-base font-semibold tracking-tight';
         qText.textContent = item.q;
-
         const icon = document.createElement('span');
         icon.className = 'faq-icon shrink-0 font-mono text-xl leading-none text-[#8b5cf6]';
         icon.textContent = '+';
-
         btn.appendChild(qText);
         btn.appendChild(icon);
 
         const body = document.createElement('div');
         body.className = 'faq-body';
         body.id = `faq-panel-${idx}`;
-
         const inner = document.createElement('div');
         inner.className = 'faq-inner';
         const ans = document.createElement('p');
@@ -801,14 +975,12 @@
           wrap.setAttribute('data-open', isOpen ? 'false' : 'true');
           btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
         });
-
         wrap.appendChild(btn);
         wrap.appendChild(body);
         faqList.appendChild(wrap);
       });
     }
 
-    // Language Switch
     const langBtn = document.getElementById('langBtn');
     const langID = document.getElementById('langID');
     const langEN = document.getElementById('langEN');
@@ -823,6 +995,7 @@
       langID.className = lang === 'id' ? 'text-[#8b5cf6] font-semibold' : 'opacity-45';
       langEN.className = lang === 'en' ? 'text-[#8b5cf6] font-semibold' : 'opacity-45';
       renderTab(currentTab);
+      renderCommands();
       renderFaq();
       safeStorage.set('ghn-lang', lang);
     }
@@ -830,7 +1003,6 @@
     langBtn.addEventListener('click', () => applyLanguage(currentLang === 'id' ? 'en' : 'id'));
     applyLanguage(currentLang);
 
-    // Theme Switch
     const themeBtn = document.getElementById('themeBtn');
     const sunIcon = document.getElementById('sunIcon');
     const moonIcon = document.getElementById('moonIcon');
@@ -846,13 +1018,11 @@
     themeBtn.addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
     applyTheme(safeStorage.get('ghn-theme') || 'dark');
 
-    // Floating Navbar scroll depth
     const floatingNav = document.getElementById('floatingNav');
     window.addEventListener('scroll', () => {
       floatingNav.classList.toggle('nav-scrolled', window.scrollY > 18);
     }, { passive: true });
 
-    // Ecosystem Drawer
     const menuBtn = document.getElementById('menuBtn');
     const closeBtn = document.getElementById('closeBtn');
     const menuDrawer = document.getElementById('menuDrawer');
@@ -885,21 +1055,99 @@
       if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') closeMenu();
     });
 
-    // Scroll Reveal
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const counters = document.querySelectorAll('.counter');
+    function animateCounter(el) {
+      const target = Number(el.getAttribute('data-target')) || 0;
+      if (reducedMotion) {
+        el.textContent = target;
+        return;
+      }
+      const duration = 700;
+      const start = performance.now();
+      function frame(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
     if (reducedMotion) {
       document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      counters.forEach(animateCounter);
     } else {
       const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
+            entry.target.querySelectorAll('.counter').forEach(animateCounter);
             observer.unobserve(entry.target);
           }
         });
       }, { threshold: 0.12 });
       document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
     }
+  </script>
+  <script>
+    (() => {
+      const overlay = document.getElementById('ghn-transition');
+      if (!overlay) return;
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const EXIT_MS = reduceMotion ? 0 : 280;
+      let wasInternalNav = false;
+      try { wasInternalNav = sessionStorage.getItem('ghn-nav') === '1'; } catch {}
+
+      function clearOverlay() {
+        document.documentElement.classList.remove('ghn-leaving');
+        overlay.classList.remove('active');
+        try { sessionStorage.removeItem('ghn-nav'); } catch {}
+      }
+
+      function releaseWhenReady() {
+        setTimeout(() => requestAnimationFrame(clearOverlay), wasInternalNav && !reduceMotion ? 140 : 0);
+      }
+
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', releaseWhenReady, { once: true });
+      } else {
+        releaseWhenReady();
+      }
+
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) clearOverlay();
+      });
+
+      setTimeout(clearOverlay, 1500);
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const link = e.target.closest('a[href]');
+        if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+        let url;
+        try {
+          url = new URL(link.getAttribute('href'), window.location.href);
+        } catch {
+          return;
+        }
+
+        if (!['http:', 'https:'].includes(url.protocol)) return;
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+
+        e.preventDefault();
+        try { sessionStorage.setItem('ghn-nav', '1'); } catch {}
+        document.documentElement.classList.add('ghn-leaving');
+        overlay.classList.add('active');
+
+        setTimeout(() => {
+          window.location.href = url.href;
+        }, EXIT_MS);
+      });
+    })();
   </script>
 </body>
 </html>
